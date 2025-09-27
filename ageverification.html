@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Verifier</title>
+</head>
+<body>
+
+  <h1>Age Verifier</h1>
+  <p>Enter your age to see which group you belong to:</p>
+
+  <input type="number" id="ageInput" placeholder="Enter age">
+  <button onclick="verifyAge()">Check Age Group</button>
+
+  <p id="result"></p>
+
+  <script>
+    function verifyAge() {
+      const age = parseInt(document.getElementById("ageInput").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(age)) {
+        result.textContent = " Please enter a valid number.";
+      } else if (age < 13) {
+        result.textContent = " You are a child.";
+      } else if (age >= 13 && age < 20) {
+        result.textContent = "You are a teenager.";
+      } else if (age >= 20 && age < 65) {
+        result.textContent =  "You are an adult.";
+      } else {
+        result.textContent = " You are a senior.";
+      }
+    }
+  </script>
+
+</body>
+</html>
